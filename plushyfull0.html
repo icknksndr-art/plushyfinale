@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Плюшай - інтернет-магазин плюшових іграшок</title>
+    </head>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background-color: #fff9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background-color: #ffcce6;
+            padding: 15px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ff68b3;
+        }
+        
+        .logo span {
+            color: #46bffc;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: #fd69b3;
+        }
+        
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: #fd61af;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 12px;
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(255, 204, 230, 0.7), rgba(102, 204, 255, 0.7)), url('https://www.google.com/url?sa=i&url=https%3A%2F%2Fplushstore.com%2Fproduct%2Fhatsune-miku-plush-toy%2F&psig=AOvVaw3rv8cmaX6MazpCA1ZLCKL2&ust=1762277953673000&source=images&cd=vfe&opi=89978449&ved=0CBUQjRxqFwoTCLikyJPD1pADFQAAAAAdAAAAABAE');
+            background-size: cover;
+            background-position: center;
+            padding: 80px 0;
+            text-align: center;
+            color: #333;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #ff66b2;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #ff3385;
+        }
+        
+        /* Каталог */
+        .catalog {
+            padding: 60px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 32px;
+            color: #fd6bb4;
+        }
+        
+        .filters {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            background-color: white;
+            border: 1px solid #ffcce6;
+            padding: 8px 16px;
+            margin: 0 5px 10px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .filter-btn.active, .filter-btn:hover {
+            background-color: #ff6db6;
+            color: white;
+        }
+        
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+}
+        
+        .product-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .product-image {
+            height: 200px;
+            background-color: #f9f9f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        
+        .product-image img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: cover;
+        }
+        
+        .product-info {
+            padding: 15px;
+        }
+        
+        .product-title {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+        
+        .product-price {
+            font-size: 20px;
+            font-weight: bold;
+            color: #ff6ab5;
+            margin-bottom: 15px;
+        }
+        
+        .add-to-cart {
+            width: 100%;
+            background-color: #6accfd;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .add-to-cart:hover {
+            background-color: #3296c9;
+        }
+        
+        .about {
+            background-color: #d6f2ff;
+            padding: 60px 0;
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 40px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 20px;
+            color: #ffcce6;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: #f868b0;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            color: #aaa;
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+            }
+            
+            nav ul {
+                margin-top: 15px;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .about-content {
+                flex-direction: column;
+            }
+        }
+        
+        
+        .main-title {
+            color: #ff66b1;
+            text-align: center;
+            margin: 30px 0;
+            padding: 20px;
+            background-color: #e6f7ff;
+            border-radius: 10px;
+        }
+        
+        .intro-text {
+            margin: 20px auto;
+            max-width: 800px;
+            padding: 15px;
+            line-height: 1.8;
+        }
+            
+        .features-list {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .more-link {
+            display: block;
+            text-align: center;
+            margin: 30px auto;
+            font-size: 18px;
+        }
+        
+        .more-link a {
+            color: #66ccff;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+        
+        .more-link a:hover {
+            color: #ff66b4;
+        }
+        
+        .features-list li:nth-child(odd) {
+            background-color: #f0f8ff;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 5px 0;
+        }
+        
+        .intro-text p:first-letter {
+            font-size: 2.5em;
+            color: #ff66b3;
+            font-weight: bold;
+            float: left;
+            line-height: 1;
+            margin-right: 5px;
+        }
+        
+        .main-title::after {
+            content: "";
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, #ff66b2, #66ccff);
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+        
+        .intro-text p::selection {
+            background-color: #fcc4e1;
+            color: #333;
+        }
+        
+        .features-list li::selection {
+            background-color: #6dccfc;
+            color: white;
+        }
+    
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo"><span>Плюшай</span></div>
+                <nav>
+                    <ul>
+                        <li><a href="#">Головна</a></li>
+                        <li><a href="#">Каталог</a></li>
+                        <li><a href="#">Про нас</a></li>
+                        <li><a href="#">Доставка</a></li>
+                        <li><a href="#">Контакти</a></li>
+                    </ul>
+                </nav>
+                <div class="cart-icon">
+                    🛒
+                    <div class="cart-count">3</div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <div class="container">
+        <h1 class="main-title">Ласкаво просимо до світу м'яких іграшок!</h1>
+    </div>
+    <div class="container">
+        <div class="intro-text">
+            <p>Наш магазин пропонує найякісніші плюшеві іграшки для дітей та підлітків-нефорів. Усі наші товари виготовлені з безпечних матеріалів та мають сертифікати якості. Ми пильно стежимо за тим, щоб кожна іграшка приносила лише радість та позитивні емоції!!</p>
+        </div>
+    </div>
+    <div class="container">
+        <ul class="features-list">
+            <li>Всі іграшки виготовлені з гіпоалергенних матеріалів</li>
+            <li>Швидка доставка по всій Україні протягом 1-3 днів</li>
+            <li>Гарантія якості на всі товари - 12 місяців</li>
+        </ul>
+    </div>
+    <div class="container">
+        <div class="more-link">
+            <a href="#">Дізнатися більше про наш асортимент</a>
+        </div>
+    </div>
+    <section class="hero">
+        <div class="container">
+            <h3>Наймиліші плюшеві друзі</h3>
+            <p>Знайдіть ідеальну плюшеву іграшку для себе або у подарунок</p>
+<a href="#" class="btn">Перейти до каталогу</a>
+        </div>
+    </section>
+    <section class="catalog">
+        <div class="container">
+            <h2 class="section-title">Наші іграшки</h2>
+            <div class="filters">
+                <button class="filter-btn active">Всі</button>
+                <button class="filter-btn">Тваринки</button>
+                <button class="filter-btn">Монстрики</button>
+                <button class="filter-btn">Предмети</button>
+                <button class="filter-btn">Персонажі</button>
+                <button class="filter-btn">Ексклюзив</button>
+            </div>
+            <div class="products">
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.prom.ua/2737044587_2737044587.jpg?PIMAGE_ID=2737044587" alt="Плюшевий білий песик з коричневими вухами" width="700" height="700">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Цуцик Тузик</h3>
+                        <div class="product-price">570 грн</div>
+                        <button class="add-to-cart">Додати в кошик</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://indigo-grup.com.ua/image/cache/catalog/be/large-default-lzci67fzad00f38e37u0q1.jpg" alt="Плюшевий синій монстрик" width="700" height="700">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Хаггі-Ваггі</h3>
+                        <div class="product-price">670 грн</div>
+                        <button class="add-to-cart">Додати в кошик</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://chiikawa-merch.com/cdn/shop/files/GiantChiikawaPlushPillow.jpg?v=1745685522" alt="Плюшевий персонаж" width="700" height="700">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Чіікава</h3>
+                        <div class="product-price">690 грн</div>
+                        <button class="add-to-cart">Додати в кошик</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://plushstore.com/wp-content/uploads/2025/03/download-29-1-8.png" alt="Плюшевий персонаж" width="700" height="700">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Хацуне Міку</h3>
+                        <div class="product-price">390 грн</div>
+                        <button class="add-to-cart">Додати в кошик</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://ae01.alicdn.com/kf/Se1d180ec62f04bc8b9982413a3dcf5e5F.jpg" alt="Плюшевий персонаж" width="700" height="700">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Хачіваре</h3>
+                        <div class="product-price">410 грн</div>
+                        <button class="add-to-cart">Додати в кошик</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://www.fangamer.eu/cdn/shop/products/product_DR_light_ralsei_plush_main.png?crop=center&height=1200&v=1691780846&width=1800" alt="Плюшевий персонаж" width="700" height="700">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Ралсей</h3>
+                        <div class="product-price">1225 грн</div>
+                        <button class="add-to-cart">Додати в кошик</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://www.omocat-shop.com/cdn/shop/products/OMORI_plush_edits04_bc4d3eff-ae06-422c-91e1-924c67bcc872_1000x.png?v=1673028448" alt="Плюшевий персонаж" width="700" height="700">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Базиль</h3>
+                        <div class="product-price">143 грн</div>
+                        <button class="add-to-cart">Додати в кошик</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://douglascuddletoy.com/wp-content/uploads/2021/09/4630.jpg" alt="Плюшевий білий кролик" width="700" height="700">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Кролик Флоппі</h3>
+                        <div class="product-price">330 грн</div>
+                        <button class="add-to-cart">Додати в кошик</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://www.muzemerch.com/media/catalog/product/cache/1c727567cc4ea744b1d0b745bd76f85c/image/14062091c/eco-sea-otter-plush.jpeg" alt="Плюшева видра" width="700" height="700">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Видра Отті</h3>
+                        <div class="product-price">310 грн</div>
+                        <button class="add-to-cart">Додати в кошик</button>
+                    </div>
+                </div>  
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://www.omocat-shop.com/cdn/shop/products/OMORI_plush_edits05_988fb4aa-916e-4b8b-8a73-a2ba9905a2cc_1200x1200.png?v=1673028574" alt="Плюшевий персонаж" width="700" height="700">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Марі</h3>
+                        <div class="product-price">143 грн</div>
+                        <button class="add-to-cart">Додати в кошик</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://pbs.twimg.com/profile_images/1933168624493015040/FUcUcCLd_400x400.jpg" alt="Плюшеві кітЕс?" width="700" height="700">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Ес</h3>
+                        <div class="product-price">1940 грн</div>
+                        <button class="add-to-cart">Додати в кошик</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.pinimg.com/736x/7e/f5/83/7ef583418c1e427231ece112e01895ae.jpg" alt="Плюшевий персонаж" width="700" height="700">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Муу Кусунокі</h3>
+                        <div class="product-price">410 грн</div>
+                        <button class="add-to-cart">Додати в кошик</button>
+                    </div>
+                </div>                               
+            </div>
+        </div>
+    </section>
+    <section class="about">
+        <div class="container">
+            <h2 class="section-title">Про наш магазин</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Ми - команда ентузіастів, які обожнюють плюшеві іграшки. Наша місія - дарувати радість дітям та дорослим, пропонуючи якісні, безпечні та неймовірно м'які іграшки.</p>
+                    <p>Усі наші іграшки виготовлені з гіпоалергенних матеріалів, мають сертифікати якості та безпеки. Ми ретельно відбираємо кожну модель, щоб вона приносила лише позитивні емоції.</p>
+                    <p>Наш магазин пропонує швидку доставку по всій Україні та зручні способи оплати. Ми завжди на зв'язку, щоб допомогти вам з вибором ідеального плюшевого друга!</p>
+                    <p>Кожна іграшка - це друг, якиий завжди поруч в моменти радості, суму, болю, самотності.</p>
+                </div>
+                <div class="about-image">
+                    <img src="https://shopmrpen.com/cdn/shop/files/image_4740ef05-6491-4c95-8161-57f4562dd380.jpg?v=1689381673" alt="Наша команда" width="700" height="700">
+                    <p>Так! Всі в нашій команді - видрочки!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Магазин</h3>
+                    <ul>
+                        <li><a href="#">Про нас</a></li>
+                        <li><a href="#">Доставка та оплата</a></li>
+                        <li><a href="#">Гарантія та повернення</a></li>
+                        <li><a href="#">Контакти</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Категорії</h3>
+                    <ul>
+                        <li><a href="#">Тваринки</a></li>
+                        <li><a href="#">Монстрики</a></li>
+                        <li><a href="#">Предмети</a></li>
+                        <li><a href="#">Персонажі</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Контакти</h3>
+                    <ul>
+                        <li>📞 +38 (067) 143-69-67</li>
+                        <li>✉️  plushy@gmail.com"</li>
+                        <li>📍 м. Луцьк, вул. Волі, 12</li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Соціальні мережі</h3>
+                    <ul>
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">YouTube</a></li>
+                        <li><a href="#">TikTok</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2025 Плюшай. Всі права захищені.
+            </div>
+        </div>
+    </footer>
+    <script>
+        document.querySelectorAll('.filter-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                this.classList.add('active');
+                
+            });
+        });
+        
+        document.querySelectorAll('.add-to-cart').forEach(button => {
+            button.addEventListener('click', function() {
+                const productTitle = this.parentElement.querySelector('.product-title').textContent;
+                alert(`Товар "${productTitle}" додано до кошика!`);
+                
+                const cartCount = document.querySelector('.cart-count');
+                cartCount.textContent = parseInt(cartCount.textContent) + 1;
+            });
+        });
+    </script>
+</body>
+</html>
